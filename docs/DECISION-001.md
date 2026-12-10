@@ -56,3 +56,74 @@ reason to trust the one I built.
 Result:
 Decision:
 Reversal trigger:
+
+---
+
+## Resolution, 2026-12-10
+
+Evidence: `docs/FEEDBACK.md`, three users. The count is recomputed by
+`evals/queries/decision-001-metric.test.js` from that file, so this section
+cannot drift from it. **Nothing above this line has been edited.**
+
+### The metric: threshold not met
+
+**1 of 3 named the assessment**, and named it alongside the coach list rather
+than instead of it. The threshold was 2. **Two of three named the coach list
+unprompted.**
+
+**The default holds. The coach list leads and `FEATURES.md` is not reordered.**
+That is the outcome the criteria committed to before deployment, and it is also
+the outcome I predicted against in the Loose stake in `context/EVALS.md`, which
+is now resolved as wrong.
+
+### The guardrail: BREACHED
+
+**One of three said the range undervalued her.** One breach was pre-committed
+as enough, and it is not traded against the fact that others found the page
+useful.
+
+So the decision is not merely "the default holds because the vote was short".
+**The assessment does not lead because it was wrong about someone**, and those
+are different reasons that happen to point the same way. If all three had named
+the assessment, this breach would still have demoted it.
+
+### What changed in the product
+
+`index.html` now renders the coach list **above** the assessment. The page had
+been contradicting its own spec: `FEATURES.md` has verified addresses as row 1
+and the assessment as row 2, and the page showed them in the other order.
+
+The eval was rewritten to match. It no longer asserts that there were zero
+breaches, which is now false and would have to be deleted or ignored. It
+asserts that **the response to the breach was actually carried out** — that
+`index.html` orders the sections correctly — and it fails if anyone puts the
+assessment back on top while the breach stands in `FEEDBACK.md`. A guardrail
+that only describes what should have happened is a sentence; one that fails the
+build is a guardrail.
+
+### What I did not do
+
+**I did not change the rubric to score her higher.** She may well be right that
+she is better than a 5 of 9, and the fix for that is not a thumb on the scale.
+`rubric.js` weights club level at 5 of 9, so a player whose case rests on
+position, pace, or what a coach saw at a showcase scores low by construction —
+and those are three of the four items already listed under what the assessment
+cannot see. Listing them did not stop her feeling judged by a number that could
+not see them, which is a finding about the design and not a reason to inflate it.
+
+**I did not record which part she disagreed with**, because I did not ask and
+will not reconstruct it. That is a gap in the session, not a gap in her answer.
+
+### What this costs
+
+The honest reading is that the assessment is the weaker of the two features.
+It was the one my mother asked for by name in `USERS.md`, it is the one with
+the most evals behind it, and it is the one that got a person wrong. The coach
+list — the thing nobody asked for and the thing my original framing was
+about — is what two of three reached for.
+
+A caveat under the range saying that a result which feels wrong probably is
+wrong, because the page cannot see most of what matters, would be the smallest
+honest response to the breach. That text lives in `rubric.js`, which is mine
+and not delegated, so it is a decision I have to make rather than one that gets
+written for me.

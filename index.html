@@ -71,17 +71,25 @@
 
       <p id="status" class="status" role="alert" aria-live="polite"></p>
 
+      <!-- Coaches first, assessment second. This order is the response to the
+           guardrail breach recorded in docs/FEEDBACK.md: one of three users
+           said the range undervalued her, and DECISION-001 says that when that
+           happens the assessment does not lead, whatever anyone preferred. It
+           also matches FEATURES.md, where verified addresses are row 1 and the
+           assessment is row 2, and what users actually said: two of three
+           named the coach list unprompted and none named the assessment
+           alone. The page had been contradicting its own spec. -->
+      <section id="coaches" class="result" hidden>
+        <h2 id="coaches-heading"></h2>
+        <p id="coaches-provenance" class="provenance"></p>
+        <ul id="coach-list" class="coach-list"></ul>
+      </section>
+
       <section id="assessment" class="result" hidden>
         <h2 id="assessment-heading"></h2>
         <p id="assessment-band" class="band"></p>
         <div id="assessment-why"></div>
         <p id="assessment-caveat" class="provenance"></p>
-      </section>
-
-      <section id="coaches" class="result" hidden>
-        <h2 id="coaches-heading"></h2>
-        <p id="coaches-provenance" class="provenance"></p>
-        <ul id="coach-list" class="coach-list"></ul>
       </section>
     </main>
 

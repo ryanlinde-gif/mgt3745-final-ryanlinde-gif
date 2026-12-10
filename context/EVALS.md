@@ -76,6 +76,83 @@ reaches anyone outside my family.
 **Resolution:** written beneath each prediction after the sessions, with the
 date. The predictions are not edited.
 
+### 0.3 Resolution, 2026-12-10
+
+Evidence: `docs/FEEDBACK.md`. Three users, all athletes, recomputed by
+`evals/queries/decision-001-metric.test.js` rather than counted by hand.
+**Nothing in 0.1 or 0.2 above has been edited.**
+
+#### The RAT: FAILED. 0 of 3.
+
+Pass needed 2 of 3 to change how they would decide about a $400 camp and name
+something in the tool as the reason. **None of them changed.**
+
+0.1 pre-committed what a fail means, and I am not going to soften it now:
+*"the evidence does not move the decision, and the next thing to build is not
+more record-keeping. It would mean the product has to make an argument, not
+just a display, and that is a different build."*
+
+That is the finding. **The riskiest assumption behind this project did not
+survive contact with three users.** Seeing which coaches exist at your level,
+with their addresses, laid out honestly, did not move anybody's spending
+decision. The framing in `PROJECT.md` says families "cannot get evidence of
+interest before they spend"; these three got some of that evidence and spent
+their way regardless. A fourth Must-be row of better record-keeping would not
+fix it.
+
+**What weakens the result, stated with it rather than instead of it.** All
+three were athletes and none was the parent who pays, which the test as written
+allows but the assumption is not about. And I never collected the before
+answer, so this is self-report about a counterfactual. Both are in
+`docs/FEEDBACK.md`. Neither rescues a 0 of 3: asking someone to imagine being
+persuaded is the generous version of the question and it still returned no.
+
+**What I would do next**, if this were a business decision rather than a
+submission: stop building display and test whether an argument moves it — the
+same coach list with a sentence saying why *this* coach, for *this* player,
+this month. That is ADR territory and a different product, and I am not going
+to pretend four days is enough to turn the finding into a build.
+
+#### Tight stake: CORRECT.
+
+Predicted at most 1 of 3 would change their answer. **0 changed.** I also
+predicted they would describe the tool as confirming what they already
+suspected, which is roughly what happened: two named parts of it as useful,
+none described it as news.
+
+#### Loose stake: WRONG.
+
+I predicted **the level assessment would matter more than the coach record**,
+because my mother asked for the assessment by name and nobody asked for a
+contact log.
+
+The opposite happened. **Two of three named the coach list unprompted. None
+named the assessment on its own**, and the one who came closest named both
+together. The third could not name anything she would miss and was also the
+one the assessment got wrong.
+
+I was wrong because I listened to what one user *asked for* in an interview
+and predicted what three different users would *reach for* in front of the
+thing. `USERS.md` already warned about that gap in its own research note, and I
+made the mistake anyway, in writing, before the build. The prediction carried
+a consequence — "if that is right, the Must-be ordering in `FEATURES.md` is
+wrong and row 2 should come before row 1" — and because it was wrong, the
+ordering stands. Addresses stay row 1.
+
+#### Open question: answered, and not the way I framed it.
+
+I asked whether seeing *few* interested coaches would stop the spending or
+increase it. **Neither.** Spending did not move in either direction for any of
+the three. The question assumed the record would be read as a verdict on the
+player's prospects and acted on; what three people did with it was read it as
+information and carry on.
+
+The consequence I attached to one branch did not trigger. The thing I should
+have been watching for instead did: **one user felt the assessment undervalued
+her.** The harm I designed for was a page that drives spending. The harm that
+showed up was a page that tells a sixteen-year-old she is worth less than she
+is. `docs/DECISION-001.md` records what that cost.
+
 ---
 
 ## 1. RAT statement
