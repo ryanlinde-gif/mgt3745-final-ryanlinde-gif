@@ -84,7 +84,9 @@ export const CAVEAT =
   "This is a starting range, not a verdict, and it is built from three " +
   "answers you gave about yourself. A coach who watches you play will know " +
   "more in ten minutes than this page can. Use it to decide where to write " +
-  "first, not whether to keep playing.";
+    "first, not whether to keep playing. If this range feels wrong about you, " +
+  "it probably is. It cannot see your film, your position, or your pace, and " +
+  "those are three of the four things that actually decide this.";
 
 // Shown when someone has not answered enough to be scored. A refusal, not a
 // guess. An earlier version scored an unanswered question as zero and told
