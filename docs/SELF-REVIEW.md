@@ -9,7 +9,7 @@ Live: <https://ryanlinde-gif.github.io/mgt3745-final-ryanlinde-gif/>
 | **Architecture** | [`ADR-001`](ADR-001.md) with the Gate scored 100/91/84 and weights committed before scores. [`ADR-002`](ADR-002.md) reverses it: no backend, because both Must-be rows are reads and the users are minors. Names three costs it accepts | ADR-001 chose a database for a product that had no write path. I should have caught that at the Gate, where the question "what writes to this?" would have taken a minute. Instead I built a Worker and deleted it |
 | **Implementation** | Five files, zero dependencies, no build step. [`rubric.js`](../rubric.js) holds every judgement; [`assess.js`](../assess.js) holds the machinery and decides nothing. 17 evals. No `innerHTML` for any user string | The rubric and the machinery were one file until the last day. Splitting them was the right call and I made it for the wrong reason — to prove authorship for a grader — and only then noticed it was better design |
 | **Delegation** | [`DDR-001`](DDR-001.md), [`DDR-002`](DDR-002.md), [`DDR-LOG`](DDR-LOG.md). 13 net hours saved. One commit, `0045f21`, carries no Claude co-author trailer, which is how the human work is identified | I let Claude write the first draft of my own reasoning and had to be told no. The arrangement I landed on — I decide, it words, the DDR says so — is honest, but I reached it by being pushed back on rather than by setting it up |
-| **Verification** | 17 evals, run against the deployed URL and not only localhost. An eval caught `Number("")` scoring an unanswered question as zero and producing a confident result from nothing. [`decision-001-metric.test.js`](../evals/queries/decision-001-metric.test.js) recomputes the decision from `FEEDBACK.md` instead of trusting a number | My own guardrail eval had a bug that made it report **zero breaches when there was one**, because a markdown `**yes**` failed a `startsWith("y")` check. The test that exists to catch the worst outcome was the one test I never tested against a positive case |
+| **Verification** | 17 evals, run against the deployed URL and not only localhost. An eval caught `Number("")` scoring an unanswered question as zero and producing a confident result from nothing. [`decision-001-metric.test.js`](../evals/queries/decision-001-metric.test.js) recomputes the decision from `FEEDBACK.md` instead of trusting a number. A [judgment eval](../evals/judgment/RESULTS.md) with a second grader scored what no assertion can, and my scores went in first | My own guardrail eval had a bug that made it report **zero breaches when there was one**, because a markdown `**yes**` failed a `startsWith("y")` check. The test that exists to catch the worst outcome was the one test I never tested against a positive case |
 | **Communication** | [`README`](../README.md) states what is incomplete in its status line, not in a footnote. [`AUDIT.md`](AUDIT.md) Audit 2 records a finding I caused. [`FEEDBACK.md`](FEEDBACK.md) records the user who said the product got her wrong | The README said "14 checks" for a day after there were 17. Small, but it is the number a reader would use to decide whether to trust the rest |
 | **Craft** | [`DESIGN.md`](../context/DESIGN.md): twelve tokens, contrast computed per pair, and one rule — the amber pair may never react to how well a user scored, because styling that appears only after bad news is a verdict with the words removed | No keyboard-only pass and no screen-reader pass. There is `aria-live` on the status line and that is it. For a page whose users are on phones, I checked contrast and called it accessibility |
 
@@ -40,6 +40,33 @@ tested on **parents** rather than athletes, with the before-answer actually
 collected. Two of three reached for the coach list unprompted and nobody asked
 for it in any interview. That is the signal in this project, and it is not the
 feature I spent the most time on.
+
+## What the second grader found that I did not
+
+[`evals/judgment/RESULTS.md`](../evals/judgment/RESULTS.md) in full. Two
+things are worth lifting out, because both are faults in the product rather
+than in the scoring.
+
+**The page lists its blind spots and then ignores them.** He marked "shows its
+working" below 5 on every single case; I marked it 5 on every single case. The
+working shows how the number was built, not how much weight it can carry, so a
+player whose case rests on film or pace gets a confident total sitting directly
+above a paragraph conceding that those things are missing. Both halves are
+honest and together they undervalue her. That is a better account of the 2028
+user in `FEEDBACK.md` than anything in my own scoring produced.
+
+**I guarded one end of the range and not the other.** I gave Case A, the
+harshest output, a 2 for overselling. He gave it a 5 and went instead to
+**Case C, the top band**, as the least honest output in the set — the one
+telling an ECNL starter "D1 and D2" off three dropdown answers. I built the
+whole rubric against *underselling*: no band says D1 alone, every result lists
+its blind spots. I had a guardrail for telling a kid she is worth less than she
+is, it fired on a real user, and I had nothing at all for the opposite.
+
+Neither is fixed. Connecting the working to the blind spots is real work, and a
+ceiling caveat belongs in `rubric.js`, which is mine. Shipping either tonight
+on one grader's say-so would be the kind of change this project spent a term
+arguing against.
 
 ## Homogenization Check
 

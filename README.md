@@ -8,7 +8,8 @@
 **The RAT failed.** Three real users, 0 of 3 changed how they would decide about a $400 camp, against a pass mark of 2 of 3. **One of the three said the level assessment got her wrong**, which breached the guardrail in `PROJECT.md`, so the page now renders the coach list above the assessment. The production verdict in [`docs/SELF-REVIEW.md`](docs/SELF-REVIEW.md) is **no, not as it stands** — the code is sound and the assumption underneath it is not. [`context/EVALS.md` §0.3](context/EVALS.md) resolves the RAT and all three Prediction Stakes; the Tight one was right and the Loose one was wrong.
 
 **Incomplete:** Performance rows F3 to F5 are specified and not built, and `ADR-002` explains why the contact log cannot be built on this architecture at all. The three users were athletes, not the parents who pay, and the before-answer was never collected; both limits are named in [`docs/FEEDBACK.md`](docs/FEEDBACK.md). `SKILLS.md` still teaches Worker patterns and needs a date-scoping header, which Audit 2 names and does not fix.  
-**Hours spent:** 11
+**Second grader:** a [judgment eval](evals/judgment/RESULTS.md) scored five outputs on four criteria, my scores committed first. Total agreement that the page gives a range and admits its blind spots. He found two faults I did not: the working shows how the number was built but not how much weight it can carry, and the least honest output is the **top** band, not the harshest one. I had guarded only against underselling.  
+**Hours spent:** 12
 
 ## See It Work
 
