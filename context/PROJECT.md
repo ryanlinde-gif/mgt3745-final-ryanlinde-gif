@@ -100,6 +100,30 @@ I had reached that point by tracking how many athletes respond, how many move
 forward to serious conversations or calls, and how many of those families
 eventually become paying clients.
 
+## Success Measures (final project, 2026-12-10)
+
+Three measures, as the brief requires: one outcome, one leading indicator, one
+guardrail. Each is a number with a source, not an aspiration.
+
+**Outcome.** Of the three users observed in `docs/FEEDBACK.md`, how many give a
+*different* answer to "how would you decide whether to pay for this camp?"
+after seeing the page than before it, and name something on the page as the
+reason. Counted out of three, never as a percentage. This is the RAT in
+`context/EVALS.md` and it is the measure this product lives or dies on.
+
+**Leading indicator.** Of the three, how many reach a range and a coach list
+without being told what to click. Measured by watching, not by asking. A
+product whose answer is good and whose path to the answer is confusing has not
+solved the problem, because the parent in `USERS.md` will not persist.
+
+**Guardrail.** **No user may say the range is wrong about them.** One breach is
+enough, and it is not traded off against the other two. The product tells a
+teenager what level she is realistically playing at. A confident wrong answer
+there is worse than no answer, and if it happens the assessment stops leading
+regardless of how useful anyone found it. This is the same guardrail as
+`docs/DECISION-001.md`, stated here because it belongs to the project and not
+only to that decision.
+
 ## How This Framing Carried Forward
 
 Framing C survived HW2 and was sharpened by the interviews recorded in
