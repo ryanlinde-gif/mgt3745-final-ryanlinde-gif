@@ -3,7 +3,7 @@
 **One sentence:** A tool for high school soccer players and their parents that turns the vague question "am I being recruited?" into a record they can read, so interest becomes a conversation instead of going quiet.
 
 **Deployed:** https://ryanlinde-gif.github.io/mgt3745-final-ryanlinde-gif/  
-**Status:** both Must-be features are live and pass their evals. `npm test` runs 14 checks, all passing. **Incomplete:** the three real-user sessions are not yet recorded in `docs/FEEDBACK.md`, so `DECISION-001` is unresolved and the RAT has no verdict. Performance rows F3 to F5 are specified and not built, and `ADR-002` explains why the contact log cannot be built on this architecture.  
+**Status:** both Must-be features are live and pass their evals. `npm test` runs 17 checks, all passing. **Incomplete:** the three real-user sessions are not yet recorded in `docs/FEEDBACK.md`, so `DECISION-001` is unresolved and the RAT has no verdict. Performance rows F3 to F5 are specified and not built, and `ADR-002` explains why the contact log cannot be built on this architecture.  
 **Hours spent:** 8
 
 ## See It Work
