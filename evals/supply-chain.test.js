@@ -16,13 +16,17 @@ test("ADR-001: no runtime dependencies", () => {
   );
 });
 
-test("sourcing audit: wrangler is pinned to an exact version", () => {
-  const w = (pkg.devDependencies ?? {}).wrangler;
-  assert.ok(w, "wrangler should be a declared devDependency");
-  assert.match(
-    w, /^\d+\.\d+\.\d+$/,
-    `wrangler is "${w}". The audit pinned it exactly because it publishes from a single npm account, so an upgrade should be a decision rather than an install`,
-  );
+test("sourcing audit + ADR-002: the project has no dependencies of any kind", () => {
+  // Audit 1 (2026-11-11) scored wrangler lowest of every row: exit cost 1,
+  // because it was the only supported way to deploy a Worker, so leaving it
+  // meant leaving Cloudflare. The audit's action was to pin it to 4.160.1.
+  //
+  // ADR-002 (2026-12-10) removed the Worker, so wrangler went with it. The
+  // finding is not mitigated now, it is gone: 35 transitive packages and two
+  // postinstall scripts left the project along with the one declared
+  // dependency that pulled them in.
+  const dev = Object.keys(pkg.devDependencies ?? {});
+  assert.deepEqual(dev, [], `ADR-002 leaves no dev dependencies. Found: ${dev.join(", ")}`);
 });
 
 test("ADR-001: no page loads a script from a CDN", () => {
@@ -55,6 +59,7 @@ test("no credential is assigned a real value in anything that ships", () => {
   const files = [
     ...readdirSync(".").filter((f) => /\.(html|css|js)$/.test(f)),
     ...(existsSync("worker/wrangler.toml") ? ["worker/wrangler.toml"] : []),
+    ...readdirSync("data").map((f) => `data/${f}`),
   ];
 
   for (const file of files) {

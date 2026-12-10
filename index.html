@@ -1,5 +1,90 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Project name</title></head>
-<body><main><h1>Project name</h1><p>Replace this page with your product. GitHub Pages serves it from the repository root.</p></main></body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recruiting Reality Check</title>
+    <meta name="description" content="An honest starting range and the coaches who match it, for high school soccer players and the parents paying for camps." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>Recruiting Reality Check</h1>
+      <p class="lede">
+        Answer five questions about where you play now. You get an honest
+        starting range, the reasoning behind it, and the coaches at that level
+        with their addresses. It will not tell you that you are going D1.
+      </p>
+
+      <form id="profile-form" novalidate>
+        <div class="field">
+          <label for="club-level">What level do you play now?</label>
+          <select id="club-level">
+            <option value="">Choose one</option>
+            <option value="5">ECNL or GA</option>
+            <option value="4">ECNL Regional League or NPL</option>
+            <option value="3">State league, top flight</option>
+            <option value="2">State league, lower flight</option>
+            <option value="1">High school only</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="starter">Are you starting at that level?</label>
+          <select id="starter">
+            <option value="">Choose one</option>
+            <option value="2">Yes, most games</option>
+            <option value="1">Sometimes</option>
+            <option value="0">Not yet</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="contact">Has any college coach contacted you directly?</label>
+          <p class="hint" id="contact-hint">A camp invitation sent to a whole mailing list does not count.</p>
+          <select id="contact" aria-describedby="contact-hint">
+            <option value="">Choose one</option>
+            <option value="2">Yes, more than one</option>
+            <option value="1">Yes, one</option>
+            <option value="0">No</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="grad-year">Graduation year</label>
+          <select id="grad-year">
+            <option value="">Choose one</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="state">Where would you like to play?</label>
+          <select id="state"><option value="">Anywhere</option></select>
+        </div>
+
+        <button type="submit" id="submit-button">Show me the range</button>
+      </form>
+
+      <p id="status" class="status" role="alert" aria-live="polite"></p>
+
+      <section id="assessment" class="result" hidden>
+        <h2 id="assessment-heading"></h2>
+        <p id="assessment-band" class="band"></p>
+        <div id="assessment-why"></div>
+        <p id="assessment-caveat" class="provenance"></p>
+      </section>
+
+      <section id="coaches" class="result" hidden>
+        <h2 id="coaches-heading"></h2>
+        <p id="coaches-provenance" class="provenance"></p>
+        <ul id="coach-list" class="coach-list"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
 </html>
