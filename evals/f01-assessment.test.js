@@ -92,3 +92,25 @@ test("F-01d: the division mix matches the real database's proportions", () => {
 test("F-01e: the set carries a collection date the page can show", () => {
   assert.match(data.collected_on, /^\d{4}-\d{2}-\d{2}$/);
 });
+
+// Added when the rubric was split out of assess.js. The point of that split is
+// that one hand-written file owns every judgement a user reads; a copy of the
+// caveat sitting in app.js would quietly undo it.
+test("F-02f: the caveat the page shows comes from the rubric, not from app.js", async () => {
+  const { CAVEAT } = await import("../rubric.js");
+  const page = readFileSync("app.js", "utf8");
+
+  assert.equal(assess({ clubLevel: 4, starter: 2, contact: 1 }).caveat, CAVEAT);
+  assert.ok(
+    !page.includes("not a verdict"),
+    "app.js has its own copy of the caveat. It must read result.caveat so rubric.js stays the only source.",
+  );
+});
+
+test("F-02g: no band is a single division, and none promises D1 alone", async () => {
+  const { BANDS } = await import("../rubric.js");
+  for (const b of BANDS) {
+    assert.ok(b.divisions.length >= 2, `band "${b.band}" is a single division`);
+    assert.notEqual(b.divisions.join(), "D1", `band "${b.band}" promises D1 on its own`);
+  }
+});

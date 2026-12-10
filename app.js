@@ -66,11 +66,9 @@ import { assess } from "./assess.js";
     const container = $("assessment-why");
     container.replaceChildren(why, cannot);
 
-    $("assessment-caveat").textContent =
-      "This is a starting range, not a verdict, and it is built from three " +
-      "answers you gave about yourself. A coach who watches you play will know " +
-      "more in ten minutes than this page can. Use it to decide where to write " +
-      "first, not whether to keep playing.";
+    // From rubric.js, not written here. The wording of the caveat is a
+    // judgement call and it lives with the rest of the rubric.
+    $("assessment-caveat").textContent = result.caveat;
     $("assessment").hidden = false;
   }
 
