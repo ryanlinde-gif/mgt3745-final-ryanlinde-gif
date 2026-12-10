@@ -245,7 +245,15 @@ in September was answered by evidence I did not have in September.
 
 ---
 
-## ADR-002: Entries move from localStorage to Cloudflare D1
+## ADR-002 (HW4 series): Entries move from localStorage to Cloudflare D1
+
+> **Numbering, noted by Audit 2 on 2026-12-10.** The ADRs in this file are the
+> **HW3 and HW4 series** and are kept as the historical record of that phase.
+> The final project's ADRs live in `docs/` and are a separate series that also
+> starts at 001. `docs/ADR-002.md` **reverses the decision below** for the final
+> project: there is no Worker and no database. Both are kept because an ADR that
+> gets deleted when it is superseded destroys the reasoning trail the format
+> exists to preserve.
 
 **Title and date:** ADR-002 — Move contact entries out of the browser into a
 Cloudflare Worker backed by a D1 database. 2026-09-22.

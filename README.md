@@ -3,8 +3,12 @@
 **One sentence:** A tool for high school soccer players and their parents that turns the vague question "am I being recruited?" into a record they can read, so interest becomes a conversation instead of going quiet.
 
 **Deployed:** https://ryanlinde-gif.github.io/mgt3745-final-ryanlinde-gif/  
-**Status:** both Must-be features are live and pass their evals. `npm test` runs 17 checks, all passing. **Incomplete:** the three real-user sessions are not yet recorded in `docs/FEEDBACK.md`, so `DECISION-001` is unresolved and the RAT has no verdict. Performance rows F3 to F5 are specified and not built, and `ADR-002` explains why the contact log cannot be built on this architecture.  
-**Hours spent:** 8
+**Status:** both Must-be features are live. `npm test` runs 17 checks, all passing.
+
+**The RAT failed.** Three real users, 0 of 3 changed how they would decide about a $400 camp, against a pass mark of 2 of 3. **One of the three said the level assessment got her wrong**, which breached the guardrail in `PROJECT.md`, so the page now renders the coach list above the assessment. The production verdict in [`docs/SELF-REVIEW.md`](docs/SELF-REVIEW.md) is **no, not as it stands** — the code is sound and the assumption underneath it is not. [`context/EVALS.md` §0.3](context/EVALS.md) resolves the RAT and all three Prediction Stakes; the Tight one was right and the Loose one was wrong.
+
+**Incomplete:** Performance rows F3 to F5 are specified and not built, and `ADR-002` explains why the contact log cannot be built on this architecture at all. The three users were athletes, not the parents who pay, and the before-answer was never collected; both limits are named in [`docs/FEEDBACK.md`](docs/FEEDBACK.md). `SKILLS.md` still teaches Worker patterns and needs a date-scoping header, which Audit 2 names and does not fix.  
+**Hours spent:** 11
 
 ## See It Work
 
