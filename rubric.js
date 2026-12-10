@@ -1,3 +1,22 @@
+// ---------------------------------------------------------------------------
+// REVIEW, 2026-12-10. Ryan Linde.
+//
+// I went through every number and every sentence in this file and I am
+// leaving all of them as they are. Here is why, for the two that matter.
+//
+// Club level is worth 5 and contact is worth 2 because contact is mostly
+// marketing. I have seen kids sitting on a stack of camp invitations and ID
+// camp emails with nothing real behind any of it. It costs a coach nothing to
+// send those. The league you are playing in took years to get into and you
+// cannot fake it. The thing you can fake is worth less.
+//
+// The 6 to 7 band is the one that tells a family to spend $400 on a camp, and
+// I am comfortable with 6 sitting in it. A kid at 6 is a regional league
+// starter who nobody has watched yet. She can already play at that level. The
+// only thing missing is a coach seeing her, and a camp is the cheapest way to
+// fix that. That is different from telling her she is going D1, which is why
+// the band says camps worth attending and not an offer.
+// ---------------------------------------------------------------------------
 // rubric.js — THE RUBRIC. This file is mine. Ryan Linde, hand-written.
 //
 // Everything in here is a judgement about what a high school player's
