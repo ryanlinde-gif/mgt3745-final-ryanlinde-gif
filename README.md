@@ -2,15 +2,21 @@
 
 **One sentence:** A tool for high school soccer players and their parents that turns the vague question "am I being recruited?" into a record they can read, so interest becomes a conversation instead of going quiet.
 
-**Deployed:** not yet. The deployment milestone is 2026-11-19 and the URL lands here.  
-**Status:** framing, specification and architecture carried forward from HW1 to HW5; ADR-001 accepted; the first sourcing audit complete with four passing evals. **No product is deployed yet**, which is what the next milestone is for.  
-**Hours spent:** 4.5
+**Deployed:** https://ryanlinde-gif.github.io/mgt3745-final-ryanlinde-gif/  
+**Status:** both Must-be features are live and pass their evals. `npm test` runs 14 checks, all passing. **Incomplete:** the three real-user sessions are not yet recorded in `docs/FEEDBACK.md`, so `DECISION-001` is unresolved and the RAT has no verdict. Performance rows F3 to F5 are specified and not built, and `ADR-002` explains why the contact log cannot be built on this architecture.  
+**Hours spent:** 8
 
 ## See It Work
 
-Nothing to show yet. The build starts after the 2026-11-12 check-in and the GIF
-lands here when there is a product to record. Saying so is more useful than a
-broken image link.
+![The honest starting range and the coaches at that level](docs/img/see-it-work.png)
+
+A 2028 playing ECNL Regional League, starting most games, contacted once by a
+coach. The range is **D2 with D1 camps worth attending**, and the page shows
+every input's contribution, the total, and what it cannot see. Then the
+79 coaches at those levels, with addresses.
+
+Try it yourself: pick **High school only / Not yet / No** and the range drops to
+NAIA and D3. The page will not tell you that you are going D1.
 
 ## Who It Is For
 
